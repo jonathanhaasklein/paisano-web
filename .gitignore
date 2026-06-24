@@ -40,6 +40,9 @@ yarn-error.log*
 *.db
 *.db-journal
 
+# locally uploaded images (dev fallback when BLOB_READ_WRITE_TOKEN is unset)
+/public/uploads/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
