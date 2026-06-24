@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
+import { SITE_NAME } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,15 @@ export async function generateMetadata({
     title: article.title,
     description,
     openGraph: {
+      type: "article",
+      siteName: SITE_NAME,
+      title: article.title,
+      description,
+      images: article.coverImage ? [article.coverImage] : undefined,
+      publishedTime: article.publishedAt?.toISOString(),
+    },
+    twitter: {
+      card: article.coverImage ? "summary_large_image" : "summary",
       title: article.title,
       description,
       images: article.coverImage ? [article.coverImage] : undefined,

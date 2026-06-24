@@ -17,6 +17,14 @@ Before deploying to Vercel: switch `prisma/schema.prisma` to
 Postgres/Neon). Vercel's filesystem is ephemeral, so sqlite would lose
 data between deploys/cold starts.
 
+## SEO: set NEXT_PUBLIC_SITE_URL at deploy time
+
+`lib/site.ts` exports `SITE_URL`, used by `metadataBase`, `app/sitemap.ts`,
+and `app/robots.ts`. It falls back to `http://localhost:3000` for local
+dev. Before/at deploy (task #8), set `NEXT_PUBLIC_SITE_URL` to the real
+production URL (Vercel `*.vercel.app` URL or custom domain) — otherwise
+the sitemap and Open Graph tags will advertise localhost.
+
 ## .env gotcha: escape `$` in bcrypt hashes
 
 Next.js expands `$VAR`-style references inside `.env` (dotenv-expand).
