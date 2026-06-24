@@ -17,13 +17,19 @@ dev. Before/at deploy (task #8), set `NEXT_PUBLIC_SITE_URL` to the real
 production URL (Vercel `*.vercel.app` URL or custom domain) — otherwise
 the sitemap and Open Graph tags will advertise localhost.
 
-## .env gotcha: escape `$` in bcrypt hashes
+## Secrets containing `$` (bcrypt/argon2 hashes): base64-encode, don't escape
 
-Next.js expands `$VAR`-style references inside `.env` (dotenv-expand).
-A bcrypt hash like `$2b$12$DNReC...` gets silently mangled — `$2b`,
+Both Next.js's `.env` loader (dotenv-expand) AND the Vercel CLI's
+`vercel env add` perform `$VAR`-style expansion on raw values. A bcrypt
+hash like `$2b$12$DNReC...` gets silently mangled either way — `$2b`,
 `$12`, `$DNReC` get treated as undefined variable references and
-stripped, truncating the hash and breaking login with no useful error
-(NextAuth just returns a generic `CredentialsSignin`). Always escape
-literal `$` as `\$` for any secret stored in `.env` that might contain
-one (bcrypt/argon2 hashes, some API keys). See `ADMIN_PASSWORD_HASH`
-in `.env` for the working escaped form.
+stripped — breaking login with no useful error (just a generic
+`CredentialsSignin`). Escaping with `\$` fixes the `.env` side but
+does NOT fix Vercel CLI's expansion (confirmed by direct testing:
+piping, `--value`, file redirection — all mangle it the same way).
+
+The robust fix: never put `$` in an env var's literal value. We store
+`ADMIN_PASSWORD_HASH_B64` (the bcrypt hash, base64-encoded) instead of
+the raw hash, and decode it at runtime in `lib/auth.ts`. Generate it
+with `Buffer.from(hash, 'utf8').toString('base64')`. Apply the same
+pattern to any future secret that might contain `$`.
