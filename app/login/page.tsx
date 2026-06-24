@@ -47,12 +47,18 @@ function LoginForm() {
     <main className="flex flex-1 items-center justify-center px-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm space-y-4 rounded-xl border border-black/10 p-8"
+        className="w-full max-w-sm space-y-5 border border-ink/15 bg-paper p-8"
       >
-        <h1 className="text-xl font-semibold">Iniciar sesión</h1>
+        <div className="mb-2 flex items-center gap-2">
+          <span className="registration-mark text-ink/40" aria-hidden />
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/50">
+            Acceso editorial
+          </span>
+        </div>
+        <h1 className="font-display text-2xl italic text-ink">Iniciar sesión</h1>
 
         <div className="space-y-1">
-          <label htmlFor="email" className="text-sm font-medium">
+          <label htmlFor="email" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink/60">
             Email
           </label>
           <Input
@@ -65,7 +71,7 @@ function LoginForm() {
         </div>
 
         <div className="space-y-1">
-          <label htmlFor="password" className="text-sm font-medium">
+          <label htmlFor="password" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink/60">
             Contraseña
           </label>
           <Input
@@ -77,7 +83,7 @@ function LoginForm() {
           />
         </div>
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="font-sans text-sm text-red-700">{error}</p>}
 
         <Button type="submit" disabled={loading} className="w-full">
           {loading ? "Entrando..." : "Entrar"}

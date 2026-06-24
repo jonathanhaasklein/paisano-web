@@ -58,18 +58,23 @@ export default async function ArticlePage({
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-16">
-      <Link href="/" className="text-sm text-black/50 hover:underline">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-10 px-6 py-16 md:py-20">
+      <Link
+        href="/"
+        className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/55 hover:text-ink"
+      >
         ← Volver
       </Link>
 
-      <article className="flex flex-col gap-6">
-        <header>
-          <h1 className="text-2xl font-semibold">{article.title}</h1>
+      <article className="flex flex-col gap-8">
+        <header className="border-b border-ink/15 pb-8">
+          <h1 className="font-display text-4xl italic leading-tight text-ink md:text-5xl">
+            {article.title}
+          </h1>
           {article.publishedAt && (
             <time
               dateTime={article.publishedAt.toISOString()}
-              className="text-sm text-black/50"
+              className="mt-4 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink/50"
             >
               {new Intl.DateTimeFormat("es", {
                 day: "numeric",
@@ -85,11 +90,14 @@ export default async function ArticlePage({
           <img
             src={article.coverImage}
             alt=""
-            className="aspect-[2/1] w-full rounded-lg object-cover"
+            className="aspect-[2/1] w-full rounded-sm border border-ink/15 object-cover"
           />
         )}
 
-        <div className="prose" dangerouslySetInnerHTML={{ __html: article.body }} />
+        <div
+          className="prose max-w-none font-sans prose-headings:font-display prose-headings:italic prose-headings:text-ink prose-p:text-ink/85 prose-a:text-ink prose-a:underline prose-a:underline-offset-2 prose-strong:text-ink"
+          dangerouslySetInnerHTML={{ __html: article.body }}
+        />
       </article>
     </main>
   );

@@ -2,29 +2,61 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #F4F1EA;
+  --ink: #0F1011;
+  --accent-orange: #FF663F;
+  --accent-blue: #0066FF;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-blue: var(--accent-blue);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-hanken);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-hanken), sans-serif;
+}
+
+/* Editorial reveal — respects prefers-reduced-motion (PRODUCT.md: no negociable) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transform: none;
+    transition: opacity 0.4s ease;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Marca de registro de imprenta — detalle editorial recurrente */
+.registration-mark {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  position: relative;
 }
+.registration-mark::before,
+.registration-mark::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.registration-mark::before { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+.registration-mark::after { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
 
 .ProseMirror {
   outline: none;
@@ -37,7 +69,7 @@ body {
 
 .ProseMirror p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
-  color: rgb(0 0 0 / 0.35);
+  color: rgb(15 16 17 / 0.4);
   float: left;
   height: 0;
   pointer-events: none;

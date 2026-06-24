@@ -95,29 +95,37 @@ export function ArticleEditor({ article }: { article?: Article }) {
   }
 
   return (
-    <div className="flex flex-col gap-6 p-8 max-w-3xl">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 py-12">
       <Input
         placeholder="Título del artículo"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        className="text-2xl font-semibold border-none px-0 focus:outline-none"
+        className="border-none bg-transparent px-0 font-display text-3xl italic text-ink placeholder:text-ink/30 focus:outline-none"
       />
 
       <div className="space-y-2">
-        <label className="text-sm font-medium">Imagen de portada</label>
+        <label className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink/60">
+          Imagen de portada
+        </label>
         {coverImage && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={coverImage} alt="" className="max-h-48 rounded-md border border-black/10" />
+          <img src={coverImage} alt="" className="max-h-48 rounded-sm border border-ink/15" />
         )}
-        <input type="file" accept="image/*" onChange={handleCoverUpload} disabled={uploading} />
-        {uploading && <p className="text-sm text-black/60">Subiendo...</p>}
+        <input
+          type="file"
+          accept="image/*"
+          onChange={handleCoverUpload}
+          disabled={uploading}
+          className="font-sans text-sm text-ink/70"
+        />
+        {uploading && <p className="font-sans text-sm text-ink/60">Subiendo...</p>}
       </div>
 
-      <div className="rounded-md border border-black/15 p-4 min-h-[300px] prose">
+      <div className="prose min-h-[300px] rounded-sm border border-ink/15 p-5 font-sans prose-p:text-ink prose-headings:text-ink prose-strong:text-ink prose-a:text-ink">
         <EditorContent editor={editor} />
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="font-sans text-sm text-red-700">{error}</p>}
 
       <div className="flex gap-2">
         <Button variant="secondary" disabled={saving} onClick={() => handleSave(true)}>

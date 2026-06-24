@@ -39,7 +39,6 @@
     "esbuild",
     "sharp",
     "@prisma/engines",
-    "better-sqlite3",
     "prisma",
     "unrs-resolver",
   ],
