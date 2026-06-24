@@ -1,21 +1,13 @@
 @AGENTS.md
 
-## Runtime note: Node, not Bun, for the dev/build/start scripts
+## Database: Postgres (Neon) via @prisma/adapter-pg, everywhere
 
-`bun add`/`bun install` is fine for package management, but `bun run dev`
-executes `next` under Bun's own JS runtime, and Bun cannot `dlopen` the
-native `better-sqlite3` binding used by `@prisma/adapter-better-sqlite3`
-(local dev datasource — see `lib/prisma.ts` and `prisma/schema.prisma`).
-`package.json` scripts (`dev`, `build`, `start`, `db:smoke`) explicitly
-prefix the command with `node` so this works regardless of whether you
-invoke them via `bun run <script>` or `npm run <script>`. Don't drop the
-`node` prefix when editing these scripts.
-
-Before deploying to Vercel: switch `prisma/schema.prisma` to
-`provider = "postgresql"` and swap the adapter in `lib/prisma.ts` to
-`@prisma/adapter-pg`, pointed at a real Postgres instance (Vercel
-Postgres/Neon). Vercel's filesystem is ephemeral, so sqlite would lose
-data between deploys/cold starts.
+Local dev and production both use the same Neon Postgres instance (see
+`DATABASE_URL` in `.env`). We started with a local sqlite-via-
+better-sqlite3 setup, but Bun can't `dlopen` better-sqlite3's native
+binding — that's gone now in favor of `@prisma/adapter-pg`, which is
+pure JS/TCP and works fine under Bun. No more forcing `node` for the
+`dev`/`build`/`start` scripts; plain `bun run dev` works.
 
 ## SEO: set NEXT_PUBLIC_SITE_URL at deploy time
 

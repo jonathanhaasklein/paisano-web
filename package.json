@@ -3,14 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node node_modules/.bin/next dev",
-    "build": "node node_modules/.bin/next build",
-    "start": "node node_modules/.bin/next start",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "lint": "eslint",
-    "db:smoke": "node node_modules/.bin/tsx scripts/smoke-test-db.ts"
+    "db:smoke": "tsx scripts/smoke-test-db.ts"
   },
   "dependencies": {
-    "@prisma/adapter-better-sqlite3": "^7.8.0",
+    "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "@tiptap/extension-image": "^3.27.1",
     "@tiptap/extension-link": "^3.27.1",
@@ -44,7 +44,6 @@
   ],
   "trustedDependencies": [
     "@prisma/engines",
-    "better-sqlite3",
     "esbuild",
     "prisma",
     "sharp",

@@ -9,12 +9,9 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
-// NOTE: local dev uses sqlite (see DATABASE_URL in .env). Before deploying to
-// Vercel, switch provider to "postgresql" and point DATABASE_URL at Vercel
-// Postgres/Neon — Vercel's filesystem is ephemeral, sqlite would lose data.
 model Article {
   id          String    @id @default(cuid())
   title       String
